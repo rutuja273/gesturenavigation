@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HCI Gaze & Gesture Map Control</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://api.mapbox.com/mapbox-gl-js/v3.0.1/mapbox-gl.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+    <div id="map"></div>
+    <video id="webcam" autoplay playsinline></video>
+    
+    <div id="gesture-indicator">
+        <div id="gesture-label">Gesture: <span id="gesture-text">Waiting...</span></div>
+    </div>
+    
+    <div id="voice-indicator">
+        <div id="voice-label">Voice: <span id="voice-text">Listening...</span></div>
+    </div>
+    
+    <div id="hand-cursor"></div>
+    <div id="place-name-display"></div>
+    
+    <div id="qr-overlay">
+        <div id="qr-box">
+            <h3>Scan to Take Route</h3>
+            <div id="qrcode"></div>
+            <p>Show Open Palm to Close</p>
+        </div>
+    </div>
+    
+    <script>
+        function loadScript(src) {
+            return new Promise((resolve, reject) => {
+                const script = document.createElement('script');
+                script.src = src + '?v=' + Date.now();
+                script.onload = resolve;
+                script.onerror = reject;
+                document.head.appendChild(script);
+            });
+        }
+        
+        Promise.all([
+            loadScript('https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1646424915/hands.js'),
+            loadScript('https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils@0.3.1640029074/camera_utils.js'),
+            loadScript('https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils@0.3.1620248257/drawing_utils.js')
+        ]).then(() => {
+            window.mediapipeLoaded = true;
+        }).catch((error) => {
+            console.error('Error loading MediaPipe scripts:', error);
+        });
+    </script>
+    <script src="https://api.mapbox.com/mapbox-gl-js/v3.0.1/mapbox-gl.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
+
